@@ -316,10 +316,17 @@ ejecuta mientras no se cumplan todas estas condiciones:</strong></p>
 <li>Que el propietario la autorice expresamente.</li>
 <li>Que el servidor no tenga activo el intercambio de memoria a
 disco.</li>
-<li>Que esté confirmado que las copias de seguridad y las instantáneas
-del proveedor del servidor excluyen la memoria que se usa para guardar
-su resultado. A la fecha de esta versión, esa confirmación no
-existe.</li>
+<li>Que, mientras su resultado esté en la memoria del servidor y hasta
+comprobar que se ha borrado de él, también si la comprobación se
+interrumpe, no se cree ninguna instantánea manual del servidor, no se
+restaure ninguna copia de seguridad y no se haga ninguna captura de su
+memoria. Según la respuesta del proveedor del servidor, sus copias de
+seguridad automáticas son copias de los sistemas de ficheros y no
+capturan la memoria; sus instantáneas, que solo se crean a mano, sí la
+capturan.</li>
+<li>Que en ese momento no haya ninguna copia de seguridad automática en
+curso; si la hay, la comprobación se aplaza. Las copias automáticas
+siguen activas.</li>
 </ul>
 <table>
 <thead>
@@ -349,10 +356,11 @@ de espectadores</td>
 <td>Almacenamiento temporal</td>
 <td>El resultado se escribe en un único fichero en un sistema de
 ficheros temporal en memoria del servidor, y se borra del servidor en
-cuanto se ha trasladado. Las dos comprobaciones previas de arriba (sin
-intercambio a disco, y copias e instantáneas del proveedor que excluyen
-esa memoria) son condición para ejecutar. Esta política no afirma
-ninguna otra protección del servidor</td>
+cuanto se ha trasladado. Las condiciones de arriba (sin intercambio a
+disco; ninguna instantánea manual, restauración ni captura de memoria
+mientras el resultado esté en la memoria del servidor; y ninguna copia
+automática en curso) son condición para ejecutar. Esta política no
+afirma ninguna otra protección del servidor</td>
 </tr>
 <tr>
 <td>Traslado</td>
@@ -887,7 +895,7 @@ menores.</p>
 <p>Cada versión de esta política lleva fecha y número. Un cambio en los
 datos tratados, en las finalidades o en los terceros exige una versión
 nueva y una nueva aceptación antes de aplicarlo.</p>
-<p><strong>Versión:</strong> 1.2. <strong>Fecha:</strong> 9 de diciembre
+<p><strong>Versión:</strong> 1.3. <strong>Fecha:</strong> 9 de diciembre
 de 2026.</p>
 </body>
 </html>
