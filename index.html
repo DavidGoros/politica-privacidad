@@ -239,8 +239,10 @@ sección 6</td>
 <tr>
 <td>Autorizaciones</td>
 <td>Las que el propietario concede a través de Google</td>
-<td>En el servidor, en carpetas de acceso restringido, separadas por
-canal y por función</td>
+<td>En la memoria del servidor, en carpetas de acceso restringido,
+separadas por canal y por función. En disco solo hay una copia cifrada,
+en el servidor y en el equipo del propietario, para recuperarlas tras un
+reinicio</td>
 </tr>
 <tr>
 <td>Datos editoriales propios</td>
@@ -597,9 +599,14 @@ el cliente, la de lectura y la de publicación por separado. El asistente
 de IA funciona con otro usuario, que no puede leer ninguna autorización,
 y el resumen semanal no puede leer la de publicación. El bot, que sube
 los vídeos y prepara las ideas, tiene acceso a las dos y usa cada una
-solo para su función. <strong>No hay cifrado en reposo:</strong> el
-proveedor del servidor no cifra los discos ni sus copias de seguridad, y
-el cliente no añade un cifrado propio.</p>
+solo para su función. Mientras el cliente funciona, las autorizaciones
+están descifradas solo en la memoria del servidor. <strong>Cifrado en
+reposo:</strong> en el disco del servidor y en el equipo del propietario
+solo se guarda una copia cifrada con clave pública, cuya clave privada
+tiene únicamente el propietario. El proveedor del servidor no cifra los
+discos ni sus copias de seguridad; esas copias contienen la copia
+cifrada, y las hechas antes del 12 de diciembre de 2026 conservan sin
+cifrar las autorizaciones anteriores hasta que esas copias caducan.</p>
 <p><strong>Procedimiento manual del propietario.</strong> No es una
 función del cliente. El propietario lo adopta al aceptar esta política y
 lo aplica desde esa fecha. Su regla: lo que tarda en eliminarse un dato,
@@ -895,7 +902,7 @@ menores.</p>
 <p>Cada versión de esta política lleva fecha y número. Un cambio en los
 datos tratados, en las finalidades o en los terceros exige una versión
 nueva y una nueva aceptación antes de aplicarlo.</p>
-<p><strong>Versión:</strong> 1.3. <strong>Fecha:</strong> 9 de diciembre
-de 2026.</p>
+<p><strong>Versión:</strong> 1.4. <strong>Fecha:</strong> 12 de
+diciembre de 2026.</p>
 </body>
 </html>
